@@ -96,7 +96,7 @@ const FileDetail = () => {
       alert("Failed to update task. Please try again.");
       return;
     }
-    setTasks((prev) => prev.filter((t) => t.id !== taskId));
+    setTasks((prev) => prev.map((t) => (t.id === taskId ? { ...t, is_completed: newStatus } : t)));
   };
   const renderFields = (fields, sectionId) => {
     const answers = clientForm ? getAnswers(clientForm.sections) : {};
